@@ -76,7 +76,7 @@ def inject_controlled_anomalies(
     # -------------------------------------------------------------------------
     weekend_idx = get_slot_indices(weekend_target)
     for idx in weekend_idx:
-        w_date = np.random.choice(weekend_dates)
+        w_date = str(np.random.choice(weekend_dates))
         df.at[idx, "posting_date"] = w_date
         t = df.at[idx, "posting_time"]
         df.at[idx, "created_timestamp"] = f"{w_date} {t}"
@@ -94,7 +94,7 @@ def inject_controlled_anomalies(
     # -------------------------------------------------------------------------
     holiday_idx = get_slot_indices(holiday_target)
     for idx in holiday_idx:
-        h_date = np.random.choice(holiday_dates)
+        h_date = str(np.random.choice(holiday_dates))
         df.at[idx, "posting_date"] = h_date
         t = df.at[idx, "posting_time"]
         df.at[idx, "created_timestamp"] = f"{h_date} {t}"
@@ -260,7 +260,7 @@ def inject_controlled_anomalies(
     multi_idx = get_slot_indices(multi_anomaly_target)
     for idx in multi_idx:
         # 1. Weekend date
-        w_date = np.random.choice(weekend_dates)
+        w_date = str(np.random.choice(weekend_dates))
         df.at[idx, "posting_date"] = w_date
         
         # 2. Unusual time (02:15 AM)
